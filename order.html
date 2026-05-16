@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GNG Apparel | Official Store</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root{
+            --accent:#c5a059;
+            --black:#111111;
+            --white:#ffffff;
+            --gray:#f4f4f4;
+            --border:#dddddd;
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Inter',sans-serif;
+        }
+
+        body{
+         background-image: url("aboutusbackground.jpg");
+            color:var(--black);
+        }
+
+        /* NAVBAR */
+
+        nav{
+            padding:25px 8%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:white;
+            border-bottom:1px solid var(--gray);
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+
+        .logo{
+            font-family:'Syncopate',sans-serif;
+            letter-spacing:5px;
+            font-size:1.1rem;
+        }
+
+        .cart-btn{
+            position:relative;
+            cursor:pointer;
+            font-size:1.2rem;
+        }
+
+        .cart-count{
+            position:absolute;
+            top:-10px;
+            right:-12px;
+            background:black;
+            color:white;
+            font-size:0.7rem;
+            padding:2px 6px;
+            border-radius:50%;
+        }
+
+        /* PRODUCTS */
+
+        .main-container{
+            max-width:1200px;
+            margin:40px auto;
+            padding:0 20px;
+        }
+
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+            gap:30px;
+        }
+
+        .card{
+            border:1px solid var(--gray);
+            padding:15px;
+            transition:0.3s;
+        }
+
+        .card:hover{
+            border-color:black;
+        }
+
+        .image-holder{
+            width:100%;
+            height:350px;
+            background:#f9f9f9;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            overflow:hidden;
+            padding:10px;
+            margin-bottom:15px;
+        }
+
+        .image-holder img{
+            max-width:100%;
+            max-height:100%;
+            object-fit:contain;
+        }
+
+        .info{
+            text-align:center;
+        }
+
+        .info h3{
+            text-transform:uppercase;
+            font-size:0.9rem;
+            letter-spacing:1px;
+            margin-bottom:5px;
+        }
+
+        .price{
+            color:var(--accent);
+            font-weight:700;
+            margin-bottom:15px;
+            display:block;
+        }
+
+        /* SIZE */
+
+        .selection-box{
+            border-top:1px solid var(--gray);
+            padding-top:15px;
+            margin-top:10px;
+        }
+
+        .label{
+            font-size:0.7rem;
+            font-weight:700;
+            color:#888;
+            display:block;
+            margin-bottom:8px;
+        }
+
+        .sizes{
+            display:flex;
+            justify-content:center;
+            gap:8px;
+            margin-bottom:15px;
+            flex-wrap: wrap;
+        }
+
+        .size-btn{
+            display:none;
+        }
+
+        .size-label{
+            border:1px solid var(--border);
+            padding:8px 12px;
+            cursor:pointer;
+            font-size:0.8rem;
+            transition:0.2s;
+            min-width:40px;
+        }
+
+        .size-btn:checked + .size-label{
+            background:black;
+            color:white;
+            border-color:black;
+        }
+
+        /* QUANTITY */
+
+        .qty-control{
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:10px;
+            margin-bottom:20px;
+        }
+
+        .q-btn{
+            width:30px;
+            height:30px;
+            border:1px solid var(--border);
+            background:white;
+            cursor:pointer;
+        }
+
+        .qty-input{
+            width:40px;
+            text-align:center;
+            border:none;
+            font-weight:700;
+        }
+
+        /* BUTTON */
+
+        .buy-now{
+            width:100%;
+            background:black;
+            color:white;
+            border:none;
+            padding:15px;
+            text-transform:uppercase;
+            font-weight:700;
+            letter-spacing:1px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .buy-now:hover{
+            background:var(--accent);
+        }
+
+        /* MODAL */
+
+        .modal{
+            display:none;
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.8);
+            z-index:2000;
+            overflow-y:auto;
+        }
+
+        .modal-content{
+            background:white;
+            max-width:500px;
+            margin:40px auto;
+            padding:30px;
+            position:relative;
+        }
+
+        .close-modal{
+            position:absolute;
+            top:15px;
+            right:20px;
+            font-size:1.5rem;
+            cursor:pointer;
+        }
+
+        .cart-item{
+            display:flex;
+            gap:15px;
+            align-items:center;
+            border-bottom:1px solid var(--gray);
+            padding-bottom:15px;
+            margin-bottom:15px;
+        }
+
+        .cart-item img{
+            width:70px;
+            height:70px;
+            object-fit:contain;
+            background:var(--gray);
+            padding:5px;
+        }
+
+        .cart-qty{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            margin:10px 0;
+        }
+
+        .cart-qty button{
+            width:25px;
+            height:25px;
+            border:1px solid #ddd;
+            background:white;
+            cursor:pointer;
+        }
+
+        .cart-size{
+            margin-top:8px;
+        }
+
+        .cart-size select{
+            padding:5px;
+            border:1px solid #ddd;
+        }
+
+        /* FORM */
+
+        .form-input{
+            width:100%;
+            padding:12px;
+            margin-bottom:12px;
+            border:1px solid var(--border);
+            outline:none;
+        }
+
+        .form-input:focus{
+            border-color:var(--accent);
+        }
+
+        #gcash-details{
+            display:none;
+            background:#fffcf0;
+            border:1px dashed var(--accent);
+            padding:15px;
+            margin-bottom:15px;
+            text-align:center;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+
+<nav>
+
+    <div style="display:flex; align-items:center; gap:20px;">
+
+        <a href="index.html"
+           style="
+                text-decoration:none;
+                color:black;
+                font-size:0.9rem;
+                font-weight:600;
+                border:1px solid #ddd;
+                padding:10px 15px;
+                transition:0.3s;
+           "
+           onmouseover="this.style.background='black'; this.style.color='white';"
+           onmouseout="this.style.background='white'; this.style.color='black';">
+
+            <i class="fa-solid fa-arrow-left"></i> BACK
+
+        </a>
+
+        <div class="logo">
+            GNG APPAREL
+        </div>
+
+    </div>
+
+    <div class="cart-btn" onclick="toggleModal(true)">
+
+        <i class="fa-solid fa-bag-shopping"></i>
+
+        <span class="cart-count" id="count">
+            0
+        </span>
+
+    </div>
+
+</nav>
+
+<!-- PRODUCTS -->
+
+<div class="main-container">
+
+    <div class="grid">
+
+        <!-- PRODUCT 1 -->
+
+        <div class="card">
+
+            <div class="image-holder">
+                <img src="whitepoloshirt.png">
+            </div>
+
+            <div class="info">
+
+                <h3>Oversized Polo</h3>
+
+                <span class="price">
+                    ₱499.00
+                </span>
+
+                <div class="selection-box">
+
+                    <span class="label">
+                        SELECT SIZE
+                    </span>
+
+                    <div class="sizes">
+
+                        <input type="radio" name="sz1" id="s1-s" value="S" class="size-btn" checked>
+                        <label for="s1-s" class="size-label">S</label>
+
+                        <input type="radio" name="sz1" id="s1-m" value="M" class="size-btn">
+                        <label for="s1-m" class="size-label">M</label>
+
+                        <input type="radio" name="sz1" id="s1-l" value="L" class="size-btn">
+                        <label for="s1-l" class="size-label">L</label>
+
+                        <input type="radio" name="sz1" id="s1-xl" value="XL" class="size-btn">
+                        <label for="s1-xl" class="size-label">XL</label>
+                        
+                        <input type="radio" name="sz1" id="s1-xxl" value="XXL" class="size-btn">
+                        <label for="s1-xxl" class="size-label">XXL</label>
+
+                    </div>
+
+                    <span class="label">
+                        QUANTITY
+                    </span>
+
+                    <div class="qty-control">
+
+                        <button class="q-btn" onclick="adjustQty('qty1', -1)">
+                            -
+                        </button>
+
+                        <input type="text" id="qty1" class="qty-input" value="1" readonly>
+
+                        <button class="q-btn" onclick="adjustQty('qty1', 1)">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button class="buy-now"
+                    onclick="addItem('Oversized Polo',499,'whitepoloshirt.png','sz1','qty1')">
+
+                    ADD TO BAG
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT 2 -->
+
+        <div class="card">
+
+            <div class="image-holder">
+                <img src="product1.png">
+            </div>
+
+            <div class="info">
+
+                <h3>Coach Jacket</h3>
+
+                <span class="price">
+                    ₱1,250.00
+                </span>
+
+                <div class="selection-box">
+
+                    <span class="label">
+                        SELECT SIZE
+                    </span>
+
+                    <div class="sizes">
+
+                        <input type="radio" name="sz2" id="s2-s" value="S" class="size-btn" checked>
+                        <label for="s2-s" class="size-label">S</label>
+
+                        <input type="radio" name="sz2" id="s2-m" value="M" class="size-btn">
+                        <label for="s2-m" class="size-label">M</label>
+
+                        <input type="radio" name="sz2" id="s2-l" value="L" class="size-btn">
+                        <label for="s2-l" class="size-label">L</label>
+
+                        <input type="radio" name="sz2" id="s2-xl" value="XL" class="size-btn">
+                        <label for="s2-xl" class="size-label">XL</label>
+                        
+                        <input type="radio" name="sz2" id="s2-xxl" value="XXL" class="size-btn">
+                        <label for="s2-xxl" class="size-label">XXL</label>
+                    </div>
+
+                    <span class="label">
+                        QUANTITY
+                    </span>
+
+                    <div class="qty-control">
+
+                        <button class="q-btn" onclick="adjustQty('qty2', -1)">
+                            -
+                        </button>
+
+                        <input type="text" id="qty2" class="qty-input" value="1" readonly>
+
+                        <button class="q-btn" onclick="adjustQty('qty2', 1)">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button class="buy-now"
+                    onclick="addItem('Coach Jacket',1250,'product1.png','sz2','qty2')">
+
+                    ADD TO BAG
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT 3 -->
+        <div class="card">
+
+            <div class="image-holder">
+                <img src="brownpoloshirt.png">
+            </div>
+
+            <div class="info">
+
+                <h3>Brown Polo Shirt</h3>
+
+                <span class="price">
+                    ₱499.00
+                </span>
+
+                <div class="selection-box">
+
+                    <span class="label">
+                        SELECT SIZE
+                    </span>
+
+                    <div class="sizes">
+
+                        <input type="radio" name="sz3" id="s3-s" value="S" class="size-btn" checked>
+                        <label for="s3-s" class="size-label">S</label>
+
+                        <input type="radio" name="sz3" id="s3-m" value="M" class="size-btn">
+                        <label for="s3-m" class="size-label">M</label>
+
+                        <input type="radio" name="sz3" id="s3-l" value="L" class="size-btn">
+                        <label for="s3-l" class="size-label">L</label>
+
+                        <input type="radio" name="sz3" id="s3-xl" value="XL" class="size-btn">
+                        <label for="s3-xl" class="size-label">XL</label>
+                        
+                        <input type="radio" name="sz3" id="s3-xxl" value="XXL" class="size-btn">
+                        <label for="s3-xxl" class="size-label">XXL</label>
+
+                    </div>
+
+                    <span class="label">
+                        QUANTITY
+                    </span>
+
+                    <div class="qty-control">
+
+                        <button class="q-btn" onclick="adjustQty('qty3', -1)">
+                            -
+                        </button>
+
+                        <input type="text" id="qty3" class="qty-input" value="1" readonly>
+
+                        <button class="q-btn" onclick="adjustQty('qty3', 1)">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button class="buy-now"
+                    onclick="addItem('Brown Polo Shirt',499,'brownpoloshirt.png','sz3','qty3')">
+
+                    ADD TO BAG
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT 4 -->
+         <div class="card">
+
+            <div class="image-holder">
+                <img src="cloth11.png">
+            </div>
+
+            <div class="info">
+
+                <h3>Green Hoodie</h3>
+
+                <span class="price">
+                    ₱599.00
+                </span>
+
+                <div class="selection-box">
+
+                    <span class="label">
+                        SELECT SIZE
+                    </span>
+
+                    <div class="sizes">
+
+                        <input type="radio" name="sz4" id="s4-s" value="S" class="size-btn" checked>
+                        <label for="s4-s" class="size-label">S</label>
+
+                        <input type="radio" name="sz4" id="s4-m" value="M" class="size-btn">
+                        <label for="s4-m" class="size-label">M</label>
+
+                        <input type="radio" name="sz4" id="s4-l" value="L" class="size-btn">
+                        <label for="s4-l" class="size-label">L</label>
+
+                        <input type="radio" name="sz4" id="s4-xl" value="XL" class="size-btn">
+                        <label for="s4-xl" class="size-label">XL</label>
+                        
+                        <input type="radio" name="sz4" id="s4-xxl" value="XXL" class="size-btn">
+                        <label for="s4-xxl" class="size-label">XXL</label>
+
+                    </div>
+
+                    <span class="label">
+                        QUANTITY
+                    </span>
+
+                    <div class="qty-control">
+
+                        <button class="q-btn" onclick="adjustQty('qty4', -1)">
+                            -
+                        </button>
+
+                        <input type="text" id="qty4" class="qty-input" value="1" readonly>
+
+                        <button class="q-btn" onclick="adjustQty('qty4', 1)">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button class="buy-now"
+                    onclick="addItem('Green Hoodie',599,'cloth11.png','sz4','qty4')">
+
+                    ADD TO BAG
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT 5 -->
+         <div class="card">
+
+            <div class="image-holder">
+                <img src="cloth12.png">
+            </div>
+
+            <div class="info">
+
+                <h3>Twopaks</h3>
+
+                <span class="price">
+                    ₱799.00
+                </span>
+
+                <div class="selection-box">
+
+                    <span class="label">
+                        SELECT SIZE
+                    </span>
+
+                    <div class="sizes">
+
+                        <input type="radio" name="sz5" id="s5-s" value="S" class="size-btn" checked>
+                        <label for="s5-s" class="size-label">S</label>
+
+                        <input type="radio" name="sz5" id="s5-m" value="M" class="size-btn">
+                        <label for="s5-m" class="size-label">M</label>
+
+                        <input type="radio" name="sz5" id="s5-l" value="L" class="size-btn">
+                        <label for="s5-l" class="size-label">L</label>
+
+                        <input type="radio" name="sz5" id="s5-xl" value="XL" class="size-btn">
+                        <label for="s5-xl" class="size-label">XL</label>
+                        
+                        <input type="radio" name="sz5" id="s5-xxl" value="XXL" class="size-btn">
+                        <label for="s5-xxl" class="size-label">XXL</label>
+
+                    </div>
+
+                    <span class="label">
+                        QUANTITY
+                    </span>
+
+                    <div class="qty-control">
+
+                        <button class="q-btn" onclick="adjustQty('qty5', -1)">
+                            -
+                        </button>
+
+                        <input type="text" id="qty5" class="qty-input" value="1" readonly>
+
+                        <button class="q-btn" onclick="adjustQty('qty5', 1)">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button class="buy-now"
+                    onclick="addItem('Twopaks',799,'cloth12.png','sz5','qty5')">
+
+                    ADD TO BAG
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT 6 -->
+           <div class="card">
+
+            <div class="image-holder">
+                <img src="cloth13.png">
+            </div>
+
+            <div class="info">
+
+                <h3>Ghings</h3>
+
+                <span class="price">
+                    ₱799.00
+                </span>
+
+                <div class="selection-box">
+
+                    <span class="label">
+                        SELECT SIZE
+                    </span>
+
+                    <div class="sizes">
+
+                        <input type="radio" name="sz6" id="s6-s" value="S" class="size-btn" checked>
+                        <label for="s6-s" class="size-label">S</label>
+
+                        <input type="radio" name="sz6" id="s6-m" value="M" class="size-btn">
+                        <label for="s6-m" class="size-label">M</label>
+
+                        <input type="radio" name="sz6" id="s6-l" value="L" class="size-btn">
+                        <label for="s6-l" class="size-label">L</label>
+
+                        <input type="radio" name="sz6" id="s6-xl" value="XL" class="size-btn">
+                        <label for="s6-xl" class="size-label">XL</label>
+                        
+                        <input type="radio" name="sz6" id="s6-xxl" value="XXL" class="size-btn">
+                        <label for="s6-xxl" class="size-label">XXL</label>
+
+                    </div>
+
+                    <span class="label">
+                        QUANTITY
+                    </span>
+
+                    <div class="qty-control">
+
+                        <button class="q-btn" onclick="adjustQty('qty6', -1)">
+                            -
+                        </button>
+
+                        <input type="text" id="qty6" class="qty-input" value="1" readonly>
+
+                        <button class="q-btn" onclick="adjustQty('qty6', 1)">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button class="buy-now"
+                    onclick="addItem('Ghings',799,'cloth13.png','sz6','qty6')">
+
+                    ADD TO BAG
+
+                </button>
+
+            </div>
+
+            
+        </div>
+
+        <!-- PRODUCT 7 -->
+          <div class="card">
+
+            <div class="image-holder">
+                <img src="cloth23.png">
+            </div>
+
+            <div class="info">
+
+                <h3>Shit Hood</h3>
+
+                <span class="price">
+                    ₱999.00
+                </span>
+
+                <div class="selection-box">
+
+                    <span class="label">
+                        SELECT SIZE
+                    </span>
+
+                    <div class="sizes">
+
+                        <input type="radio" name="sz7" id="s7-s" value="S" class="size-btn" checked>
+                        <label for="s7-s" class="size-label">S</label>
+
+                        <input type="radio" name="sz7" id="s7-m" value="M" class="size-btn">
+                        <label for="s7-m" class="size-label">M</label>
+
+                        <input type="radio" name="sz7" id="s7-l" value="L" class="size-btn">
+                        <label for="s7-l" class="size-label">L</label>
+
+                        <input type="radio" name="sz7" id="s7-xl" value="XL" class="size-btn">
+                        <label for="s7-xl" class="size-label">XL</label>
+                        
+                        <input type="radio" name="sz7" id="s7-xxl" value="XXL" class="size-btn">
+                        <label for="s7-xxl" class="size-label">XXL</label>
+
+                    </div>
+
+                    <span class="label">
+                        QUANTITY
+                    </span>
+
+                    <div class="qty-control">
+
+                        <button class="q-btn" onclick="adjustQty('qty7', -1)">
+                            -
+                        </button>
+
+                        <input type="text" id="qty7" class="qty-input" value="1" readonly>
+
+                        <button class="q-btn" onclick="adjustQty('qty7', 1)">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button class="buy-now"
+                    onclick="addItem('Shit Hood',999,'cloth23.png','sz7','qty7')">
+
+                    ADD TO BAG
+
+                </button>
+
+            </div>
+
+            
+        </div>
+
+        <!-- PRODUCT 8 -->
+        <div class="card">
+
+            <div class="image-holder">
+                <img src="cloth25.png">
+            </div>
+
+            <div class="info">
+
+                <h3>Young</h3>
+
+                <span class="price">
+                    ₱499.00
+                </span>
+
+                <div class="selection-box">
+
+                    <span class="label">
+                        SELECT SIZE
+                    </span>
+
+                    <div class="sizes">
+
+                        <input type="radio" name="sz8" id="s8-s" value="S" class="size-btn" checked>
+                        <label for="s8-s" class="size-label">S</label>
+
+                        <input type="radio" name="sz8" id="s8-m" value="M" class="size-btn">
+                        <label for="s8-m" class="size-label">M</label>
+
+                        <input type="radio" name="sz8" id="s8-l" value="L" class="size-btn">
+                        <label for="s8-l" class="size-label">L</label>
+
+                        <input type="radio" name="sz8" id="s8-xl" value="XL" class="size-btn">
+                        <label for="s8-xl" class="size-label">XL</label>
+                        
+                        <input type="radio" name="sz8" id="s8-xxl" value="XXL" class="size-btn">
+                        <label for="s8-xxl" class="size-label">XXL</label>
+
+                    </div>
+
+                    <span class="label">
+                        QUANTITY
+                    </span>
+
+                    <div class="qty-control">
+
+                        <button class="q-btn" onclick="adjustQty('qty8', -1)">
+                            -
+                        </button>
+
+                        <input type="text" id="qty8" class="qty-input" value="1" readonly>
+
+                        <button class="q-btn" onclick="adjustQty('qty8', 1)">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button class="buy-now"
+                    onclick="addItem('Young',499,'cloth25.png','sz8','qty8')">
+
+                    ADD TO BAG
+
+                </button>
+
+            </div>
+
+            
+        </div>
+
+        <!-- PRODUCT 9 -->
+        <div class="card">
+
+            <div class="image-holder">
+                <img src="cloth27.png">
+            </div>
+
+            <div class="info">
+
+                <h3>Black and White</h3>
+
+                <span class="price">
+                    ₱499.00
+                </span>
+
+                <div class="selection-box">
+
+                    <span class="label">
+                        SELECT SIZE
+                    </span>
+
+                    <div class="sizes">
+
+                        <input type="radio" name="sz9" id="s9-s" value="S" class="size-btn" checked>
+                        <label for="s9-s" class="size-label">S</label>
+
+                        <input type="radio" name="sz9" id="s9-m" value="M" class="size-btn">
+                        <label for="s9-m" class="size-label">M</label>
+
+                        <input type="radio" name="sz9" id="s9-l" value="L" class="size-btn">
+                        <label for="s9-l" class="size-label">L</label>
+
+                        <input type="radio" name="sz9" id="s9-xl" value="XL" class="size-btn">
+                        <label for="s9-xl" class="size-label">XL</label>
+                        
+                        <input type="radio" name="sz9" id="s9-xxl" value="XXL" class="size-btn">
+                        <label for="s9-xxl" class="size-label">XXL</label>
+
+                    </div>
+
+                    <span class="label">
+                        QUANTITY
+                    </span>
+
+                    <div class="qty-control">
+
+                        <button class="q-btn" onclick="adjustQty('qty9', -1)">
+                            -
+                        </button>
+
+                        <input type="text" id="qty9" class="qty-input" value="1" readonly>
+
+                        <button class="q-btn" onclick="adjustQty('qty9', 1)">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button class="buy-now"
+                    onclick="addItem('Black and White',499,'cloth27.png','sz9','qty9')">
+
+                    ADD TO BAG
+
+                </button>
+
+            </div>
+
+            
+        </div>
+    </div>
+
+</div>
+
+<!-- MODAL -->
+
+<div id="cartModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close-modal" onclick="toggleModal(false)">
+            &times;
+        </span>
+
+        <h2 style="font-size:1rem; letter-spacing:2px; margin-bottom:20px; border-bottom:2px solid black; padding-bottom:10px;">
+            CHECKOUT
+        </h2>
+
+        <div id="cart-items-list"></div>
+
+        <div style="margin-top:20px;">
+
+            <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:20px;">
+
+                <span>GRAND TOTAL</span>
+
+                <span id="total-price" style="color:var(--accent);">
+                    ₱0
+                </span>
+
+            </div>
+
+            <input type="text" id="full-name" class="form-input" placeholder="FULL NAME">
+
+            <input type="tel" id="phone" class="form-input" placeholder="PHONE NUMBER">
+
+            <textarea id="address" class="form-input" rows="3" placeholder="COMPLETE ADDRESS"></textarea>
+
+            <span class="label">
+                PAYMENT METHOD
+            </span>
+
+            <select id="payment-method" class="form-input" onchange="checkPayment()">
+
+                <option value="COD">
+                    Cash on Delivery (COD)
+                </option>
+
+                <option value="GCASH">
+                    GCash
+                </option>
+
+            </select>
+
+            <div id="gcash-details">
+
+                <p style="font-size:0.8rem; font-weight:600;">
+                    GCash Number: 0964 995 2320
+                </p>
+
+                <input type="text"
+                    id="ref-no"
+                    class="form-input"
+                    placeholder="GCash Reference Number"
+                    style="margin-top:10px;">
+
+            </div>
+
+            <button class="buy-now" onclick="confirmPurchase()">
+                PLACE ORDER NOW
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    let bag = [];
+
+    function adjustQty(id, change){
+
+        let el = document.getElementById(id);
+
+        let current = parseInt(el.value);
+
+        if(current + change >= 1){
+
+            el.value = current + change;
+
+        }
+
+    }
+
+    function addItem(name, price, img, sizeGroup, qtyId){
+
+        let size = document.querySelector(`input[name="${sizeGroup}"]:checked`).value;
+
+        let qty = parseInt(document.getElementById(qtyId).value);
+
+        bag.push({
+            name,
+            price,
+            img,
+            size,
+            qty,
+            selected:true
+        });
+
+        document.getElementById('count').innerText = bag.length;
+
+        alert("Item added to bag!");
+
+        document.getElementById(qtyId).value = 1;
+
+    }
+
+    function toggleModal(show){
+
+        let modal = document.getElementById('cartModal');
+
+        modal.style.display = show ? 'block' : 'none';
+
+        if(show){
+
+            renderBag();
+
+        }
+
+    }
+
+    function renderBag(){
+
+        let list = document.getElementById('cart-items-list');
+
+        let totalDisplay = document.getElementById('total-price');
+
+        list.innerHTML = "";
+
+        let total = 0;
+
+        if(bag.length === 0){
+
+            list.innerHTML = `
+                <p style="text-align:center; padding:20px; color:#aaa;">
+                    Your bag is empty.
+                </p>
+            `;
+
+        }else{
+
+            bag.forEach((item,index)=>{
+
+                if(item.selected){
+
+                    total += item.price * item.qty;
+
+                }
+
+                list.innerHTML += `
+
+                    <div class="cart-item">
+
+                        <input
+                            type="checkbox"
+                            ${item.selected ? 'checked' : ''}
+                            onchange="toggleSelect(${index})"
+                            style="width:18px; height:18px; cursor:pointer;"
+                        >
+
+                        <img src="${item.img}">
+
+                        <div style="flex:1;">
+
+                            <p style="font-weight:700; font-size:0.85rem;">
+                                ${item.name}
+                            </p>
+
+                            <div class="cart-size">
+
+                                <label style="font-size:0.75rem;">
+                                    Size:
+                                </label>
+
+                                <select onchange="updateSize(${index}, this.value)">
+
+                                    <option value="S" ${item.size === 'S' ? 'selected' : ''}>
+                                        S
+                                    </option>
+
+                                    <option value="M" ${item.size === 'M' ? 'selected' : ''}>
+                                        M
+                                    </option>
+
+                                    <option value="L" ${item.size === 'L' ? 'selected' : ''}>
+                                        L
+                                    </option>
+
+                                    <option value="XL" ${item.size === 'XL' ? 'selected' : ''}>
+                                        XL
+                                    </option>
+
+                                    <option value="XXL" ${item.size === 'XXL' ? 'selected' : ''}>
+                                        XXL
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="cart-qty">
+
+                                <button onclick="changeCartQty(${index}, -1)">
+                                    -
+                                </button>
+
+                                <span style="font-weight:700;">
+                                    ${item.qty}
+                                </span>
+
+                                <button onclick="changeCartQty(${index}, 1)">
+                                    +
+                                </button>
+
+                            </div>
+
+                            <p style="color:var(--accent); font-weight:700;">
+                                ₱${item.price * item.qty}
+                            </p>
+
+                        </div>
+
+                        <i class="fa-solid fa-trash"
+                            style="cursor:pointer; color:#bbb;"
+                            onclick="removeItem(${index})">
+                        </i>
+
+                    </div>
+
+                `;
+
+            });
+
+        }
+
+        totalDisplay.innerText = "₱" + total;
+
+    }
+
+    function toggleSelect(index){
+
+        bag[index].selected = !bag[index].selected;
+
+        renderBag();
+
+    }
+
+    function changeCartQty(index, change){
+
+        if(bag[index].qty + change >= 1){
+
+            bag[index].qty += change;
+
+        }
+
+        renderBag();
+
+    }
+
+    function updateSize(index, newSize){
+
+        bag[index].size = newSize;
+
+        renderBag();
+
+    }
+
+    function removeItem(index){
+
+        bag.splice(index,1);
+
+        document.getElementById('count').innerText = bag.length;
+
+        renderBag();
+
+    }
+
+    function checkPayment(){
+
+        let method = document.getElementById('payment-method').value;
+
+        document.getElementById('gcash-details').style.display =
+            method === 'GCASH' ? 'block' : 'none';
+
+    }
+
+    function confirmPurchase(){
+
+        let name = document.getElementById('full-name').value;
+
+        let selectedItems = bag.filter(item => item.selected);
+
+        if(selectedItems.length === 0 || !name){
+
+            alert("Please select items and fill in your name.");
+
+            return;
+
+        }
+
+        alert(`Thank you, ${name}! Your order has been placed.`);
+
+        bag = bag.filter(item => !item.selected);
+
+        document.getElementById('count').innerText = bag.length;
+
+        renderBag();
+
+    }
+
+</script>
+
+</body>
+</html>
